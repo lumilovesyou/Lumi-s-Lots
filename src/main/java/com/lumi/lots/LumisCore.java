@@ -48,14 +48,13 @@ import java.util.Random;
 
 import static com.lumi.lots.items.wither_bonemeal.reverseBonemealFunction.reverseBonemeal;
 
-@Mod(modid = LumisCore.MOD_ID, version = LumisCore.MOD_VERSION)
+@Mod(modid = LumisCore.MOD_ID, version = LumisCore.MOD_VERSION, guiFactory = "com.lumi.lots.config.ConfigGuiFactory")
 public class LumisCore
 {
     //Setup stuffs
     public static final String MOD_ID = "lumis_lots";
     public static final String MOD_VERSION = "@VERSION@";
-    private static final Logger logger = LogManager.getLogger(MOD_ID);
-    public static Config config;
+    public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
     //Shared variables
     public static Random lumiRand = new Random();
@@ -65,22 +64,22 @@ public class LumisCore
     @EventHandler
     public void init(FMLInitializationEvent event) {
         System.out.println("Lumi says \"Hello Forge world!\"");
-        logger.info("Lumi says \"Hello Forge world!\"");
+        LOGGER.info("Lumi says \"Hello Forge world!\"");
 
         if (event.getSide().isClient()) {
-            if (config.invMovement) {
+            if (Config.invMovement) {
                 //Inventory movement
                 FMLCommonHandler.instance().bus().register(new TextFieldFocus());
                 FMLCommonHandler.instance().bus().register(new MovementHandler());
             }
 
             //Music display
-            if (config.displayTrackName) {
+            if (Config.displayTrackName) {
                 MinecraftForge.EVENT_BUS.register(new DisplayPlayingTrackName());
             }
 
             //No cooldown music
-            if (!config.musicCooldown) {
+            if (!Config.musicCooldown) {
                 Minecraft mc = Minecraft.getMinecraft();
                 try {
                     Field tickerField = ReflectionHelper.findField(Minecraft.class, "mcMusicTicker", "field_147126_aw");
@@ -95,7 +94,7 @@ public class LumisCore
             }
 
             //Sponge overwrite and fishing loot table
-            if (config.doSpongeBackport) {
+            if (Config.doSpongeBackport) {
                 Block sponge = Blocks.sponge;
                 sponge.setHarvestLevel("shears", 0);
                 sponge.setCreativeTab(tabs[1]);
@@ -128,8 +127,7 @@ public class LumisCore
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         //Config
-        config = Config.load();
-        config.save();
+        Config.init(event);
 
         //Blocks
         compostingDirt = new BlockBuilder()
@@ -198,7 +196,7 @@ public class LumisCore
                 .setName("Wet Sponge")
                 .setMaterial(8)
                 .setSound(1)
-                .setCreativeTab(config.doSpongeBackport ? 8 : -1)
+                .setCreativeTab(Config.doSpongeBackport ? 8 : -1)
                 .setResistance(0.6f)
                 .setHardness(0.6f)
                 .setHarvestTool("shears")

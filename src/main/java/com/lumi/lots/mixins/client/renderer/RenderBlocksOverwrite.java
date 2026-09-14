@@ -1,11 +1,11 @@
 package com.lumi.lots.mixins.client.renderer;
 
 import com.lumi.lots.LumisCore;
+import com.lumi.lots.config.Config;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderBlocks;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -24,7 +24,7 @@ public class RenderBlocksOverwrite {
         remap = false
     )
     private static void renderBlockAsItem(Block p_147800_1_, int p_147800_2_, float p_147800_3_, CallbackInfo ci) {
-        if (LumisCore.config.firstPersonModel) {
+        if (Config.displayFirstPersonModel) {
             Minecraft mc = Minecraft.getMinecraft();
             if (mc.currentScreen == null || !mc.inGameHasFocus) {
                 return;

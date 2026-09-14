@@ -1,6 +1,7 @@
 package com.lumi.lots.mixins.server.compat.EtFuturum;
 
 import com.lumi.lots.LumisCore;
+import com.lumi.lots.config.Config;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDynamicLiquid;
@@ -37,7 +38,7 @@ public abstract class WaterOverwrite extends BlockLiquid {
     )
     public void updateTick(World world, int x, int y, int z, Random rand, CallbackInfo ci) {
         if (world.getBlock(x, y - 1, z) == Blocks.stone) {
-            if (y <= LumisCore.config.etFuturumDeepslateYLevel && LumisCore.INSTANCE.etFuturumInstalled) {
+            if (y <= Config.etFuturumDeepslateYLevel && LumisCore.INSTANCE.etFuturumInstalled) {
                 Block deepslate = GameRegistry.findBlock("etfuturum", "deepslate");
                 world.setBlock(x, y - 1, z, deepslate);
             }

@@ -1,5 +1,6 @@
 package com.lumi.lots.mixins.server.blocks;
 
+import com.lumi.lots.config.Config;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSponge;
 import net.minecraft.block.material.MapColor;
@@ -10,7 +11,6 @@ import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.*;
 
-import static com.lumi.lots.LumisCore.config;
 import static com.lumi.lots.LumisCore.wetSponge;
 
 @Mixin(BlockSponge.class)
@@ -19,25 +19,17 @@ public class SpongeOverwrite extends Block {
         super(p_i45394_1_);
     }
 
-    /**
-     * @author LumiLovesYou
-     * @reason Set map colour for sponge
-     */
     @Override
     public MapColor getMapColor(int p_149728_1_) {
-        if (config.doSpongeBackport) {
+        if (Config.doSpongeBackport) {
             return MapColor.yellowColor;
         }
         return super.getMapColor(p_149728_1_);
     }
 
-    /**
-     * @author LumiLovesYou
-     * @reason Sponge absorb water functionality
-     */
     @Override()
     public void onBlockAdded(World world, int x, int y, int z) {
-        if (config.doSpongeBackport) {
+        if (Config.doSpongeBackport) {
             if (absorbWater(world, x, y, z)) {
                 world.setBlock(x, y, z, wetSponge);
                 world.playAuxSFX(2001, x, y, z, Block.getIdFromBlock(Blocks.water));

@@ -1,3 +1,5 @@
+import org.apache.tools.ant.filters.ReplaceTokens
+
 buildscript {
     repositories {
         mavenCentral()
@@ -42,16 +44,24 @@ dependencies {
     implementation ("com.github.LegacyModdingMC.UniMixins:unimixins-all-1.7.10:0.1.23")
 }
 
+tasks.register('filterJava', Copy) {
+    from "src/main/java"
+    into "$buildDir/filteredSrc"
+    filter(ReplaceTokens, tokens: [VERSION: project.version.toString()])
+}
+
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
 compileJava {
+    source = filterJava.outputs
     options.compilerArgs += [
         "-AreobfSrgFile=${tasks.reobf.srg}",
         "-AoutSrgFile=${buildDir}/tmp/mixins/mixins.srg",
         "-AoutRefMapFile=${buildDir}/resources/main/mixins.lumislots.refmap.json"
     ]
 }
+compileJava.dependsOn filterJava
 
 processResources {
     from(sourceSets.main.resources.srcDirs) {

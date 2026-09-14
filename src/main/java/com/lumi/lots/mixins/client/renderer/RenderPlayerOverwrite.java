@@ -1,6 +1,7 @@
 package com.lumi.lots.mixins.client.renderer;
 
 import com.lumi.lots.LumisCore;
+import com.lumi.lots.config.Config;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.entity.RenderPlayer;
@@ -26,7 +27,7 @@ public class RenderPlayerOverwrite {
     @Overwrite(remap = false)
     public void func_82441_a(EntityPlayer player) //renderFirstPersonArm
     {
-        if (LumisCore.config.firstPersonModel) {
+        if (Config.displayFirstPersonModel) {
             //What in the world goes here
         } else {
             float f = 1.0F;
@@ -44,7 +45,7 @@ public class RenderPlayerOverwrite {
         remap = false
     )
     protected void renderEquippedItems(AbstractClientPlayer p_77029_1_, float p_77029_2_, CallbackInfo ci) {
-        if (LumisCore.config.firstPersonModel) {
+        if (Config.displayFirstPersonModel) {
             ci.cancel();
         }
     }

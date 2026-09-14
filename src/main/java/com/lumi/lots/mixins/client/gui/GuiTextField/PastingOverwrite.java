@@ -1,6 +1,6 @@
 package com.lumi.lots.mixins.client.gui.GuiTextField;
 
-import com.lumi.lots.LumisCore;
+import com.lumi.lots.config.Config;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
 import org.lwjgl.input.Keyboard;
@@ -37,7 +37,7 @@ public abstract class PastingOverwrite {
         remap = false
     )
     public void textboxKeyTyped(char typedKey, int keyCode, CallbackInfoReturnable<Boolean> cir) {
-        if (!LumisCore.config.metaKeyPasting) return;
+        if (!Config.metaKeyPasting) return;
         if (!this.field_146213_o) return;
         if (Keyboard.isKeyDown(Keyboard.KEY_LMETA) || Keyboard.isKeyDown(Keyboard.KEY_RMETA)) {
             if (Keyboard.isKeyDown(Keyboard.KEY_A)) {

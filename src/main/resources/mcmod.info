@@ -10,5 +10,10 @@
   "credits": "@makamys for the 1.7.10 template",
   "logoFile": "/icon.png",
   "screenshots": [],
-  "dependencies": []
+  "requiredMods": [
+    "unimixins"
+  ],
+  "dependencies": [
+    "unimixins", "etfuturum"
+  ]
 }]

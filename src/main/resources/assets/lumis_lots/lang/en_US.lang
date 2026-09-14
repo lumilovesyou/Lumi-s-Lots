@@ -4,6 +4,7 @@ tile.true_block.name=True Block
 tile.composting_dirt.name=Composting Dirt
 tile.composted_dirt.name=Composted Dirt
 tile.wet_sponge.name=Wet Sponge
+
 item.wither_bone.name=Wither Bone
 item.wither_bonemeal.name=Wither Bonemeal
 item.lumis_lots:ring_gold_diamond.name=Golden Diamond Ring
@@ -11,3 +12,15 @@ item.lumis_lots:ring_gold_emerald.name=Golden Emerald Ring
 item.lumis_lots:ring_iron_diamond.name=Iron Diamond Ring
 item.lumis_lots:ring_iron_emerald.name=Iron Emerald Ring
 item.lumis_lots:ring_unassigned.name=Unspecified Ring
+
+ui.lumis_lots.config.title=Lumi's Lots Config
+ui.lumis_lots.config.experimental_broken.name=Experimental/Broken Options
+ui.lumis_lots.config.experimental_broken.displayFirstPersonModel.name=Display First Person Model
+ui.lumis_lots.config.experimental_broken.displayTrackName.name=Display Track Name
+ui.lumis_lots.config.general.name=General
+ui.lumis_lots.config.general.doSpongeBackport.name=Sponge Backport
+ui.lumis_lots.config.general.invMovement.name=Inventory Movement
+ui.lumis_lots.config.general.metaKeyPasting.name=Meta Key pasting
+ui.lumis_lots.config.general.musicCooldown.name=Musical Cooldown
+ui.lumis_lots.config.mod_support.name=Mod Support
+ui.lumis_lots.config.mod_support.etFuturumDeepslateYLevel.name=Et Futurum Deepslate Y Level

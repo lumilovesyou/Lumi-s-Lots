@@ -1,5 +1,7 @@
 package com.lumi.lots.mixins.server.compat.EtFuturum;
 
+import com.lumi.lots.LumisCore;
+import com.lumi.lots.config.Config;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
@@ -7,7 +9,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
-import com.lumi.lots.LumisCore;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -31,7 +32,7 @@ public abstract class LavaOverwrite extends Block {
         if (world.getBlock(x,y,z) != Blocks.cobblestone) {
             return;
         }
-        if (y <= LumisCore.config.etFuturumDeepslateYLevel && LumisCore.INSTANCE.etFuturumInstalled) {
+        if (y <= Config.etFuturumDeepslateYLevel && LumisCore.INSTANCE.etFuturumInstalled) {
             Block deepslate = GameRegistry.findBlock("etfuturum", "cobbled_deepslate");
             world.setBlock(x, y, z, deepslate);
             ci.cancel();

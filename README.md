@@ -12,6 +12,7 @@ Backports and reworks modern features while adding new features to 1.7.10.
 ## Features
 
 ### Backported/Reworked Features
+
 <ol>
     <li>
         <details>
@@ -50,6 +51,7 @@ Backports and reworks modern features while adding new features to 1.7.10.
 </ol>
 
 ### New Features
+
 <ol>
     <li>
         <details>
@@ -88,7 +90,9 @@ Backports and reworks modern features while adding new features to 1.7.10.
 </ol>
 
 ## Gameplay guide
+
 ### Compost
+
 Composting dirt can be crafted by placing eight compostable items around a block of dirt. Once placed down it will begin to age into composted dirt, a process which can be sped up by placing a water source nearby. Once aged into composted dirt it can be broken to drop 3-5 bonemeal and a block of dirt. If you're using fortune bonemeal drops follow the formula <code>Drop rate = Y * ⌊1.5 * Fortune level⌋, Y ∈ {3, 4, 5}</code>.<br>
 <img src="https://raw.githubusercontent.com/lumilovesyou/Lumis-Lots/refs/heads/master/readme/composting_dirt_recipe.png" style="border-radius: 10px;">
 <details>
@@ -127,8 +131,21 @@ Composting dirt can be crafted by placing eight compostable items around a block
 </details>
 
 ### Wither Bones & Bonemeal
+
 When killed a wither skeleton will drop wither bones following the formula `Drop rate = Y + Looting level, Y ∈ {0, 1, 2, 3}`. These bones can be crafted into wither bonemeal. When used on a crop it will reverse the crop's stage, opposite to bonemeal. When placed upon the ground it will remove nearby grass and flower. Finally, if used upon a plant it will either turn it to a bush or in the case of tall grass turn it to short grass. Another use is it can be a replacement for black dye in recipes.
 
 ## How to use
 
 Add this mod to your game's `mods` folder along with [Unimixins](https://modrinth.com/mod/unimixins/versions) 0.1.23 or greater.
+
+## To-do
+
+ - [ ] Rework/finish config
+   - [x] Use built-in config option 
+   - [ ] Allow disabling wither bones
+   - [ ] Fix a lot of settings requiring unnecessary restarts
+   - [ ] Fix settings names not following the same format
+   - [x] Add translations for every option
+     - [ ] Update zh_CN.lang with UI translations
+ - [ ] Rework music track cooldown
+ - [ ] General code cleanup
